@@ -173,7 +173,7 @@ bank-management-system/
 ### 👨‍💻 Author
 
 **Zahoor Ahmad**
-Final Year Computer Science Student
+1st Year Computer Science Student
 
 *Built as part of a semester-long journey into full-stack development and database systems.*
 
