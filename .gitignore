@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+
+.chrome-debug-targets/
+.chrome-register-test/
+.vscode/
+
+.env
+venv/
+.venv/
+node_modules/

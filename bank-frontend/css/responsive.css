@@ -1,0 +1,183 @@
+/* ==========================================================================
+   NATIONAL BANK MANAGEMENT SYSTEM - RESPONSIVE STYLING
+   ========================================================================= */
+
+@media (max-width: 1024px) {
+    /* Stats Grid */
+    .stats-grid-dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Layout widgets */
+    .dashboard-grid-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Services grid in landing page */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 240px;
+    }
+
+    /* Landing Page Hero Grid */
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-btns {
+        justify-content: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* Testimonials Grid */
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Sidebar Drawer Navigation */
+    .dashboard-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .dashboard-sidebar.active {
+        transform: translateX(0);
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .dashboard-header {
+        left: 0;
+        padding: 0 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .user-profile-info {
+        display: none;
+    }
+
+    /* Nav bar on landing page */
+    .landing-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .landing-nav.active {
+        display: block;
+    }
+
+    .landing-nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .mobile-nav-toggle {
+        display: block;
+    }
+
+    .table-search-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-search-bar input,
+    .table-search-bar select,
+    .table-search-bar div {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-info, .contact-form-container {
+        padding: 30px 20px;
+    }
+
+    .modal-container {
+        margin: 10px;
+    }
+
+    .pagination-container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}

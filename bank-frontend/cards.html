@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>My Cards - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-university"></i>
+                <span>NATIONAL<span>BANK</span></span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="accounts.html"><i class="fas fa-wallet"></i> Accounts</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transactions.html"><i class="fas fa-history"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transfers.html"><i class="fas fa-exchange-alt"></i> Transfers</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a>
+                </li>
+                <li class="sidebar-menu-item active">
+                    <a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="beneficiaries.html"><i class="fas fa-address-book"></i> Beneficiaries</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="profile.html"><i class="fas fa-user-cog"></i> Profile</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <li class="sidebar-menu-item" style="list-style: none;">
+                    <a href="#" id="logoutBtn" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dashboard-main">
+            
+            <!-- Fixed Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                    <h1 class="page-title">Debit & Credit Cards</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <div class="user-profile-widget" onclick="window.location.href='profile.html'">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=80&h=80" class="user-profile-avatar" id="headerProfileAvatar" alt="User avatar">
+                        <div class="user-profile-info">
+                            <span class="user-profile-name">Muhammad Ali</span>
+                            <span class="user-profile-role">Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Cards Container layout -->
+            <div class="cards-list-wrapper" id="cardsContainer" style="margin-top: 30px;">
+                <!-- Populated dynamically via cards.js -->
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Adjust Daily Limit Modal -->
+    <div class="modal-overlay" id="cardLimitModal">
+        <div class="modal-container" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3>Adjust Daily Card Limit</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="cardLimitForm">
+                <input type="hidden" id="limit_card_id">
+                <div class="modal-body">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="limit_amount">Maximum Daily Transaction Limit (PKR) *</label>
+                        <input type="number" id="limit_amount" class="form-input-control" placeholder="Enter limit in PKR" min="1000" step="5000" required>
+                        <p class="text-secondary" style="font-size:0.75rem; margin-top:5px;">This limit regulates withdrawal amounts and web shop payouts.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-modal-close">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Limit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/cards.js"></script>
+    <script>
+        const storedPic = localStorage.getItem(`nbms_avatar_${AuthService.getCurrentUser()?.id}`);
+        if (storedPic) {
+            document.getElementById('headerProfileAvatar').src = storedPic;
+        }
+    </script>
+</body>
+</html>

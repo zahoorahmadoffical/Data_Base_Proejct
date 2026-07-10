@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>My Accounts - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-university"></i>
+                <span>NATIONAL<span>BANK</span></span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item active">
+                    <a href="accounts.html"><i class="fas fa-wallet"></i> Accounts</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transactions.html"><i class="fas fa-history"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transfers.html"><i class="fas fa-exchange-alt"></i> Transfers</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="beneficiaries.html"><i class="fas fa-address-book"></i> Beneficiaries</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="profile.html"><i class="fas fa-user-cog"></i> Profile</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <li class="sidebar-menu-item" style="list-style: none;">
+                    <a href="#" id="logoutBtn" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dashboard-main">
+            
+            <!-- Fixed Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                    <h1 class="page-title">Manage Accounts</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <div class="user-profile-widget" onclick="window.location.href='profile.html'">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=80&h=80" class="user-profile-avatar" id="headerProfileAvatar" alt="User avatar">
+                        <div class="user-profile-info">
+                            <span class="user-profile-name">Muhammad Ali</span>
+                            <span class="user-profile-role">Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Accounts Action Control Bar -->
+            <div class="dashboard-card" style="margin-top: 30px;">
+                <div class="card-header-inner" style="margin-bottom:0;">
+                    <h3 class="card-title-inner">Account Actions</h3>
+                    <div class="flex" style="gap:15px;">
+                        <button class="btn btn-primary" id="btnOpenDeposit">
+                            <i class="fas fa-arrow-down-to-line"></i> Deposit Funds
+                        </button>
+                        <button class="btn btn-outline" id="btnOpenWithdraw">
+                            <i class="fas fa-arrow-up-from-line"></i> Withdraw Cash
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accounts Data Sheet Table -->
+            <div class="dashboard-card">
+                <div class="card-header-inner">
+                    <h3 class="card-title-inner">Linked Accounts Summary</h3>
+                </div>
+                <div class="table-wrapper">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Account Number</th>
+                                <th>Account Type</th>
+                                <th>Available Balance</th>
+                                <th>Currency</th>
+                                <th>Branch Name</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountsTableBody">
+                            <!-- Populated dynamically via accounts.js -->
+                            <tr>
+                                <td colspan="6" class="text-center">Loading linked accounts details...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Deposit Modal Overlay -->
+    <div class="modal-overlay" id="depositModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Deposit Funds</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="depositForm">
+                <div class="modal-body">
+                    <!-- Select Account -->
+                    <div class="form-group">
+                        <label for="deposit_account">Target Account</label>
+                        <select id="deposit_account" class="form-input-control" required>
+                            <option value="">Select Account</option>
+                        </select>
+                    </div>
+                    <!-- Amount -->
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="deposit_amount">Amount (PKR)</label>
+                        <input type="number" id="deposit_amount" class="form-input-control" placeholder="Enter Deposit Amount" min="1" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-modal-close">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Deposit Securely</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal Overlay -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Withdraw Cash</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="withdrawForm">
+                <div class="modal-body">
+                    <!-- Select Account -->
+                    <div class="form-group">
+                        <label for="withdraw_account">Source Account</label>
+                        <select id="withdraw_account" class="form-input-control" required>
+                            <option value="">Select Account</option>
+                        </select>
+                    </div>
+                    <!-- Amount -->
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="withdraw_amount">Amount (PKR)</label>
+                        <input type="number" id="withdraw_amount" class="form-input-control" placeholder="Enter Withdrawal Amount" min="1" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-modal-close">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Withdraw Cash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/accounts.js"></script>
+    <script>
+        const storedPic = localStorage.getItem(`nbms_avatar_${AuthService.getCurrentUser()?.id}`);
+        if (storedPic) {
+            document.getElementById('headerProfileAvatar').src = storedPic;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Admin Dashboard - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation Drawer (Admin Themed) -->
+        <aside class="dashboard-sidebar" style="background-color: #0f172a;">
+            <div class="sidebar-brand" style="border-bottom-color: rgba(255,255,255,0.05);">
+                <i class="fas fa-university" style="color: #FFA000;"></i>
+                <span>NBMS<span>ADMIN</span></span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item active">
+                    <a href="#" data-target="paneAdminDash"><i class="fas fa-gauge"></i> Overview</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="#" data-target="paneAdminCustomers"><i class="fas fa-users"></i> Customers</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="#" data-target="paneAdminAccounts"><i class="fas fa-wallet"></i> Accounts</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="#" data-target="paneAdminLoans"><i class="fas fa-hand-holding-usd"></i> Loan Requests</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="#" data-target="paneAdminBranches"><i class="fas fa-code-branch"></i> Branches</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="#" data-target="paneAdminEmployees"><i class="fas fa-user-tie"></i> Employees</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer" style="border-top-color: rgba(255,255,255,0.05);">
+                <li class="sidebar-menu-item" style="list-style: none;">
+                    <a href="#" id="logoutBtn" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Viewport -->
+        <div class="dashboard-main">
+            
+            <!-- Top Admin Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                    <h1 class="page-title">Overview Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <!-- Admin User profile layout -->
+                    <div class="user-profile-widget" style="background-color: var(--light-bg); border-radius: 40px; padding: 5px 15px;">
+                        <div class="user-profile-info" style="display:block;">
+                            <span class="user-profile-name" style="color:var(--text-primary);">Jane Smith</span>
+                            <span class="badge admin-badge" style="font-size:0.65rem;">System Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==========================================================
+                 TAB PANE 1: OVERVIEW METRICS DASHBOARD
+                 ========================================================== -->
+            <div class="admin-tab-pane active" id="paneAdminDash">
+                
+                <!-- Five Statistics Cards -->
+                <div class="stats-grid-dashboard" style="margin-top: 30px;">
+                    
+                    <!-- Customers Count -->
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-details">
+                            <p>Registered Customers</p>
+                            <h2 id="admin_total_customers">0</h2>
+                            <span class="text-secondary" style="font-size:0.75rem;">Active accounts directory</span>
+                        </div>
+                        <div class="stat-card-icon primary"><i class="fas fa-users"></i></div>
+                    </div>
+
+                    <!-- Accounts Count -->
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-details">
+                            <p>Total Accounts</p>
+                            <h2 id="admin_total_accounts">0</h2>
+                            <span class="text-secondary" style="font-size:0.75rem;">Savings & Current types</span>
+                        </div>
+                        <div class="stat-card-icon success"><i class="fas fa-wallet"></i></div>
+                    </div>
+
+                    <!-- Total Deposits (Balance Sum) -->
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-details">
+                            <p>Total Deposits</p>
+                            <h2 id="admin_total_deposits" style="font-size:1.4rem;">PKR 0</h2>
+                            <span class="text-secondary" style="font-size:0.75rem;">Aggregated holdings sum</span>
+                        </div>
+                        <div class="stat-card-icon info"><i class="fas fa-bank"></i></div>
+                    </div>
+
+                    <!-- Total Loans Outstanding -->
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-details">
+                            <p>Approved Loans</p>
+                            <h2 id="admin_total_loans" style="font-size:1.4rem;">PKR 0</h2>
+                            <span class="text-secondary" style="font-size:0.75rem;">Total principal disbursed</span>
+                        </div>
+                        <div class="stat-card-icon warning"><i class="fas fa-hand-holding-usd"></i></div>
+                    </div>
+
+                </div>
+
+                <!-- Fifth Card: Total Transfers Volume (Wide) -->
+                <div class="dashboard-card" style="margin-top:24px; padding:24px;">
+                    <div class="flex align-center justify-between">
+                        <div>
+                            <p class="text-secondary" style="font-size:0.9rem; font-weight:500;">Aggregated Transaction Transfers Volume</p>
+                            <h1 id="admin_total_transfers" style="font-size:2.5rem; font-weight:700; color:var(--secondary-color); margin-top:8px;">PKR 0</h1>
+                        </div>
+                        <div class="stat-card-icon success" style="width:70px; height:70px; font-size:2rem; background-color:rgba(0, 200, 83, 0.1); color:var(--accent-color);">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==========================================================
+                 TAB PANE 2: CUSTOMERS CRUD MODULE
+                 ========================================================== -->
+            <div class="admin-tab-pane" id="paneAdminCustomers">
+                <div class="dashboard-card" style="margin-top: 30px;">
+                    <div class="card-header-inner">
+                        <h3 class="card-title-inner">Customers Registry</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Cst ID</th>
+                                    <th>Full Name</th>
+                                    <th>CNIC Number</th>
+                                    <th>Email Address</th>
+                                    <th>Phone Number</th>
+                                    <th>City</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminCustomersBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================================
+                 TAB PANE 3: ACCOUNTS LIST MODULE
+                 ========================================================== -->
+            <div class="admin-tab-pane" id="paneAdminAccounts">
+                <div class="dashboard-card" style="margin-top: 30px;">
+                    <div class="card-header-inner">
+                        <h3 class="card-title-inner">Accounts Ledger</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Account Number</th>
+                                    <th>Account Type</th>
+                                    <th>Balance</th>
+                                    <th>Branch</th>
+                                    <th>Opened Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminAccountsBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================================
+                 TAB PANE 4: LOAN APPLICATIONS DECISIONS
+                 ========================================================== -->
+            <div class="admin-tab-pane" id="paneAdminLoans">
+                <div class="dashboard-card" style="margin-top: 30px;">
+                    <div class="card-header-inner">
+                        <h3 class="card-title-inner">Pending & Approved Loans Requests</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Loan ID</th>
+                                    <th>Customer</th>
+                                    <th>Loan Category</th>
+                                    <th>Principal</th>
+                                    <th>Rate</th>
+                                    <th>Term</th>
+                                    <th>Monthly</th>
+                                    <th>Status</th>
+                                    <th>Review Decisions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminLoansBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================================
+                 TAB PANE 5: BRANCHES LIST
+                 ========================================================== -->
+            <div class="admin-tab-pane" id="paneAdminBranches">
+                <div class="dashboard-card" style="margin-top: 30px;">
+                    <div class="card-header-inner">
+                        <h3 class="card-title-inner">Active Bank Branches</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Branch ID</th>
+                                    <th>Branch Name</th>
+                                    <th>Code</th>
+                                    <th>Address</th>
+                                    <th>City</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBranchesBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================================
+                 TAB PANE 6: EMPLOYEES LIST
+                 ========================================================== -->
+            <div class="admin-tab-pane" id="paneAdminEmployees">
+                <div class="dashboard-card" style="margin-top: 30px;">
+                    <div class="card-header-inner">
+                        <h3 class="card-title-inner">Staff & Cashiers Ledger</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Staff ID</th>
+                                    <th>Full Name</th>
+                                    <th>Role / Designation</th>
+                                    <th>Assigned Branch ID</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminEmployeesBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

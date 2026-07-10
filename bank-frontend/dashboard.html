@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Customer Dashboard - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js Library via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-university"></i>
+                <span>NATIONAL<span>BANK</span></span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item active">
+                    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="accounts.html"><i class="fas fa-wallet"></i> Accounts</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transactions.html"><i class="fas fa-history"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transfers.html"><i class="fas fa-exchange-alt"></i> Transfers</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="beneficiaries.html"><i class="fas fa-address-book"></i> Beneficiaries</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="profile.html"><i class="fas fa-user-cog"></i> Profile</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <li class="sidebar-menu-item" style="list-style: none;">
+                    <a href="#" id="logoutBtn" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dashboard-main">
+            
+            <!-- Fixed Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                    <h1 class="page-title">Dashboard Overview</h1>
+                </div>
+                <div class="header-right">
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" title="Toggle dark/light theme"><i class="fas fa-moon"></i></button>
+                    <!-- Notifications -->
+                    <button class="notification-trigger" title="Alert logs" onclick="alert('Notification Center Simulation: No new notifications.')">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <!-- User Account Widget -->
+                    <div class="user-profile-widget" onclick="window.location.href='profile.html'">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=80&h=80" class="user-profile-avatar" id="headerProfileAvatar" alt="User avatar">
+                        <div class="user-profile-info">
+                            <span class="user-profile-name">Muhammad Ali</span>
+                            <span class="user-profile-role">Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Top Statistics Cards row -->
+            <div class="stats-grid-dashboard">
+                
+                <!-- Total Balance -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-card-details">
+                        <p>Total Balance</p>
+                        <h2 id="totalBalance">PKR 0.00</h2>
+                        <span class="stat-card-trend up"><i class="fas fa-arrow-trend-up"></i> +2.5% vs last month</span>
+                    </div>
+                    <div class="stat-card-icon primary">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                </div>
+
+                <!-- Active Loans -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-card-details">
+                        <p>Active Loans</p>
+                        <h2 id="activeLoansCount">0</h2>
+                        <span class="stat-card-trend down"><i class="fas fa-arrow-trend-down"></i> -1.2% paid off</span>
+                    </div>
+                    <div class="stat-card-icon warning">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                </div>
+
+                <!-- Total Transactions -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-card-details">
+                        <p>Total Transactions</p>
+                        <h2 id="totalTransactionsCount">0</h2>
+                        <span class="stat-card-trend up"><i class="fas fa-arrow-trend-up"></i> +8.4% activities</span>
+                    </div>
+                    <div class="stat-card-icon success">
+                        <i class="fas fa-history"></i>
+                    </div>
+                </div>
+
+                <!-- Cards Issued -->
+                <div class="dashboard-stat-card">
+                    <div class="stat-card-details">
+                        <p>Cards Issued</p>
+                        <h2 id="cardsIssuedCount">0</h2>
+                        <span class="stat-card-trend"><i class="fas fa-check-circle"></i> Active status</span>
+                    </div>
+                    <div class="stat-card-icon danger">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Dashboard Content Layout Grid -->
+            <div class="dashboard-grid-layout">
+                
+                <!-- Column 1: Financial Analytics Charts -->
+                <div class="charts-column">
+                    
+                    <!-- Line Chart card -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-chart-line" style="color:var(--secondary-color); margin-right:8px;"></i> Transaction History Analysis</h3>
+                        </div>
+                        <div class="chart-container-inner">
+                            <canvas id="transactionOverviewChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Side-by-side secondary charts grid -->
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+                        
+                        <!-- Deposits vs Withdrawals -->
+                        <div class="dashboard-card">
+                            <div class="card-header-inner">
+                                <h3 class="card-title-inner">Deposit vs Withdrawal Volume</h3>
+                            </div>
+                            <div class="chart-container-inner" style="height:220px;">
+                                <canvas id="depositWithdrawalChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Spending categories -->
+                        <div class="dashboard-card">
+                            <div class="card-header-inner">
+                                <h3 class="card-title-inner">Monthly Spending</h3>
+                            </div>
+                            <div class="chart-container-inner" style="height:220px;">
+                                <canvas id="monthlySpendingChart"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Column 2: Dashboard Side Widgets -->
+                <div class="widgets-column">
+                    
+                    <!-- Accounts Summary list widget -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-wallet" style="color:var(--secondary-color); margin-right:8px;"></i> My Accounts</h3>
+                            <a href="accounts.html" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;">Manage</a>
+                        </div>
+                        <div class="account-summary-list" id="accountSummaryList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Transfer form widget -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-bolt" style="color:var(--accent-color); margin-right:8px;"></i> Quick Transfer</h3>
+                        </div>
+                        <form id="quickTransferForm">
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label for="quick_receiver" style="font-size:0.8rem; font-weight:500;">Select Beneficiary</label>
+                                <select id="quick_receiver" class="form-input-control" style="padding:8px 12px; font-size:0.85rem;" required>
+                                    <option value="">Loading Payees...</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom:15px;">
+                                <label for="quick_amount" style="font-size:0.8rem; font-weight:500;">Amount (PKR)</label>
+                                <input type="number" id="quick_amount" class="form-input-control" placeholder="PKR Amount" style="padding:8px 12px; font-size:0.85rem;" min="1" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">
+                                Send Funds Securely <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Recent Transactions list widget -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-history" style="color:var(--secondary-color); margin-right:8px;"></i> Recent Activity</h3>
+                            <a href="transactions.html" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;">View All</a>
+                        </div>
+                        <div class="recent-transactions-list" id="recentTransactionsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <!-- Sync Avatar picture across layouts -->
+    <script>
+        const storedPic = localStorage.getItem(`nbms_avatar_${AuthService.getCurrentUser()?.id}`);
+        if (storedPic) {
+            document.getElementById('headerProfileAvatar').src = storedPic;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Bank - Modern Online Banking Platform</title>
+    <meta name="description" content="Manage your personal and business finance securely with National Bank's online banking system. High yields, custom loans, and immediate funds transfers.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Landing Header Navigation -->
+    <header class="landing-header">
+        <div class="container">
+            <div class="logo-container">
+                <i class="fas fa-university logo-icon"></i>
+                <div class="logo-text">NATIONAL<span>BANK</span></div>
+            </div>
+            
+            <nav class="landing-nav" id="landingNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-secondary btn-sm btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                <div class="mobile-nav-toggle" id="mobileNavToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Banking Made <span>Smarter & Faster</span> for You</h1>
+                    <p>Experience the next generation of financial management. Access personal savings accounts, make instant transfers, apply for quick approval loans, and monitor spending with modern charts.</p>
+                    <div class="hero-btns">
+                        <a href="register.html" class="btn btn-accent">Open An Account <i class="fas fa-arrow-right"></i></a>
+                        <a href="#services" class="btn btn-secondary" style="color:#ffffff; border-color:#ffffff;">Explore Services</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Modern graphical illustration styled using HTML/CSS or external icons -->
+                    <img src="assets/banking-terminal.svg" alt="Secure Online Banking Terminal illustration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>2M+</h3>
+                    <p>Active Customers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>$4.5B+</h3>
+                    <p>Total Deposits</p>
+                </div>
+                <div class="stat-card">
+                    <h3>99.9%</h3>
+                    <p>Uptime SLA</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Customer Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Financial Services</h2>
+                <p>Choose from a wide variety of financial tools tailored to simplify your transactions and help grow your savings.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Savings & Current Accounts</h3>
+                    <p>Earn high interest on your savings with zero monthly maintenance charges and a secure debit card.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3>Fast Loans Approval</h3>
+                    <p>Apply online for personal, home, or car loans with minimal paperwork and flexible monthly payment options.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>Virtual Debit & Credit Cards</h3>
+                    <p>Instant digital cards generation. Customize limits, freeze and manage usage security within clicks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding features-section" id="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="features-image">
+                    <img src="assets/financial-analytics.svg" alt="Analyzing financial analytics illustration">
+                </div>
+                <div class="features-list">
+                    <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                        <h2>Why Choose National Bank?</h2>
+                        <p>We combine security, convenience, and high performance to deliver premium electronic banking experience.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-item-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="feature-item-content">
+                            <h3>Military-Grade Security</h3>
+                            <p>All sessions and REST API endpoints are protected using state of the art JWT encryption protocols.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-item-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="feature-item-content">
+                            <h3>Analytics Dashboard</h3>
+                            <p>Keep track of spending categories, monthly withdrawals, deposits, and income ratios using automatic graphs.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-item-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="feature-item-content">
+                            <h3>Instant Transfers</h3>
+                            <p>Send funds within our bank or interbank to any local bank account in seconds, free of hassle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Join millions of satisfied individuals and companies managing their financial transactions securely with us.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"The dashboard is clean and makes keeping track of my savings super easy. Initiating interbank transfers takes just seconds."</p>
+                    <div class="client-info">
+                        <img src="assets/avatar-asif.svg" class="client-avatar" alt="Asif Mahmood avatar">
+                        <div class="client-details">
+                            <h4>Asif Mahmood</h4>
+                            <span>Software Developer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Applying for a car loan was totally hassle-free. Got approved within 24 hours. The dynamic interest rates calculator was spot on!"</p>
+                    <div class="client-info">
+                        <img src="assets/avatar-sarah.svg" class="client-avatar" alt="Sarah Khan avatar">
+                        <div class="client-details">
+                            <h4>Sarah Khan</h4>
+                            <span>Business Analyst</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"I love having full control of my cards. When I misplaced my wallet, I froze the card on the app immediately. Excellent design."</p>
+                    <div class="client-info">
+                        <img src="assets/avatar-zubair.svg" class="client-avatar" alt="Zubair Ahmed avatar">
+                        <div class="client-details">
+                            <h4>Zubair Ahmed</h4>
+                            <span>Store Owner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div>
+                        <h3>Get in Touch</h3>
+                        <p>Have any questions regarding accounts, loans, or virtual cards setup? Drop us a message.</p>
+                    </div>
+                    
+                    <div class="contact-details-list">
+                        <div class="contact-detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Headquarters Location</strong>
+                                <p>Constitution Ave, G-5/2, Islamabad, Pakistan</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Direct Helpdesk Hotline</strong>
+                                <p>+92 (51) 111-222-333</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Support Email Address</strong>
+                                <p>support@nationalbank.com.pk</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h3>Send Us A Message</h3>
+                    <form id="contactForm" onsubmit="event.preventDefault(); alert('Message sent! We will contact you shortly.'); this.reset();">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="contact_name">Full Name</label>
+                                <input type="text" id="contact_name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact_email">Email Address</label>
+                                <input type="email" id="contact_email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact_subject">Subject Title</label>
+                            <input type="text" id="contact_subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact_message">Your Message</label>
+                            <textarea id="contact_message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo-container" style="margin-bottom: 15px;">
+                        <i class="fas fa-university logo-icon"></i>
+                        <div class="logo-text">NATIONAL<span>BANK</span></div>
+                    </div>
+                    <p>A premier banking management solution designed to empower users with secure, modern, and rapid automated digital services.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Accounts Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="register.html">Savings Account</a></li>
+                        <li><a href="register.html">Current Account</a></li>
+                        <li><a href="login.html">Merchant Portal</a></li>
+                        <li><a href="login.html">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Support Center</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contact">Help Center</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 National Bank Management System. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">FAQ</a>
+                    <a href="#">Support</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Landing page mobile nav drawer toggle helper script -->
+    <script>
+        const mobileToggle = document.getElementById('mobileNavToggle');
+        const nav = document.getElementById('landingNav');
+        
+        if (mobileToggle && nav) {
+            mobileToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                mobileToggle.querySelector('i').classList.toggle('fa-bars');
+                mobileToggle.querySelector('i').classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

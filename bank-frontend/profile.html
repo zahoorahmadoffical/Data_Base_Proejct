@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Customer Profile - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-university"></i>
+                <span>NATIONAL<span>BANK</span></span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="accounts.html"><i class="fas fa-wallet"></i> Accounts</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transactions.html"><i class="fas fa-history"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transfers.html"><i class="fas fa-exchange-alt"></i> Transfers</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="beneficiaries.html"><i class="fas fa-address-book"></i> Beneficiaries</a>
+                </li>
+                <li class="sidebar-menu-item active">
+                    <a href="profile.html"><i class="fas fa-user-cog"></i> Profile</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <li class="sidebar-menu-item" style="list-style: none;">
+                    <a href="#" id="logoutBtn" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dashboard-main">
+            
+            <!-- Fixed Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                    <h1 class="page-title">Profile Settings</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <div class="user-profile-widget" onclick="window.location.href='profile.html'">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=80&h=80" class="user-profile-avatar" id="headerProfileAvatar" alt="User avatar">
+                        <div class="user-profile-info">
+                            <span class="user-profile-name">Muhammad Ali</span>
+                            <span class="user-profile-role">Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Profile Header Card -->
+            <div class="dashboard-card" style="margin-top: 30px; display:flex; align-items:center; gap:25px; flex-wrap:wrap;">
+                <div style="position:relative;">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=150&h=150" id="profileAvatarImg" style="width:130px; height:130px; border-radius:50%; object-fit:cover; border: 4px solid var(--secondary-color);" alt="User large avatar">
+                    <label for="avatarUpload" style="position:absolute; bottom:0; right:0; width:36px; height:36px; border-radius:50%; background-color:var(--secondary-color); color:white; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,0.15);">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" id="avatarUpload" style="display:none;" accept="image/*">
+                </div>
+                <div>
+                    <h2 id="profile_full_name" style="font-size:1.5rem; font-weight:700; color:var(--text-primary);">Muhammad Ali</h2>
+                    <p id="profile_customer_id" class="text-secondary" style="font-weight:600; margin:3px 0 10px;">ID: NBMS-0001</p>
+                    <span class="badge badge-info">Verified account</span>
+                </div>
+            </div>
+
+            <!-- Profile Content layout -->
+            <div class="dashboard-grid-layout" style="margin-top:0;">
+                
+                <!-- Left: Read-Only personal information sheets -->
+                <div class="dashboard-card">
+                    <div class="card-header-inner">
+                        <h3 class="card-title-inner">Personal Details</h3>
+                    </div>
+                    
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem; display:block;">CNIC / Identification Number</span>
+                            <strong id="info_cnic">37405-1234567-1</strong>
+                        </div>
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem; display:block;">Date of Birth</span>
+                            <strong id="info_dob">1992-06-15</strong>
+                        </div>
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem; display:block;">Gender</span>
+                            <strong id="info_gender">Male</strong>
+                        </div>
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem; display:block;">Security Username</span>
+                            <strong id="info_username">customer</strong>
+                        </div>
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem; display:block;">Client Type Tier</span>
+                            <strong id="info_type" class="badge badge-warning" style="margin-top:5px;">Individual</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Editable Settings forms -->
+                <div class="settings-forms-wrapper">
+                    
+                    <!-- Contact Settings Form -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-address-card" style="color:var(--secondary-color); margin-right:8px;"></i> Update Contact Information</h3>
+                        </div>
+                        <form id="profileDetailsForm">
+                            <div class="grid" style="grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:15px;">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="edit_email">Email Address *</label>
+                                    <input type="email" id="edit_email" class="form-input-control" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="edit_phone">Phone Number *</label>
+                                    <input type="text" id="edit_phone" class="form-input-control" required>
+                                </div>
+                            </div>
+                            <div class="grid" style="grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px;">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="edit_address">Address *</label>
+                                    <input type="text" id="edit_address" class="form-input-control" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="edit_city">City *</label>
+                                    <input type="text" id="edit_city" class="form-input-control" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                Save Profile Changes <i class="fas fa-save"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Security Change Password Form -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-shield-halved" style="color:var(--accent-color); margin-right:8px;"></i> Change Security Password</h3>
+                        </div>
+                        <form id="changePasswordForm">
+                            <div class="form-group">
+                                <label for="current_password">Current Password *</label>
+                                <input type="password" id="current_password" class="form-input-control" placeholder="Enter current password" required>
+                            </div>
+                            <div class="grid" style="grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px;">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="new_password">New Password *</label>
+                                    <input type="password" id="new_password" class="form-input-control" placeholder="At least 6 characters" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label for="confirm_password">Confirm New Password *</label>
+                                    <input type="password" id="confirm_password" class="form-input-control" placeholder="Repeat new password" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-accent">
+                                Reset Password <i class="fas fa-key"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

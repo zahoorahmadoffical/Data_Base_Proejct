@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Funds Transfer - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-university"></i>
+                <span>NATIONAL<span>BANK</span></span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="accounts.html"><i class="fas fa-wallet"></i> Accounts</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transactions.html"><i class="fas fa-history"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item active">
+                    <a href="transfers.html"><i class="fas fa-exchange-alt"></i> Transfers</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="beneficiaries.html"><i class="fas fa-address-book"></i> Beneficiaries</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="profile.html"><i class="fas fa-user-cog"></i> Profile</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <li class="sidebar-menu-item" style="list-style: none;">
+                    <a href="#" id="logoutBtn" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dashboard-main">
+            
+            <!-- Fixed Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                    <h1 class="page-title">Funds Transfer</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <div class="user-profile-widget" onclick="window.location.href='profile.html'">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=80&h=80" class="user-profile-avatar" id="headerProfileAvatar" alt="User avatar">
+                        <div class="user-profile-info">
+                            <span class="user-profile-name">Muhammad Ali</span>
+                            <span class="user-profile-role">Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Transfers Forms Panel -->
+            <div class="dashboard-card" style="margin-top: 30px;">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-target="internalPane">Within National Bank</button>
+                    <button class="tab-btn" data-target="interbankPane">Interbank Transfer (Other Banks)</button>
+                </div>
+
+                <!-- Tab Pane 1: Internal Transfer -->
+                <div class="tab-pane active" id="internalPane">
+                    <form id="internalTransferForm" style="max-width: 600px;">
+                        <!-- Sender Account -->
+                        <div class="form-group">
+                            <label for="internal_sender">Select Source Account *</label>
+                            <select id="internal_sender" class="form-input-control" required>
+                                <option value="">Select Account</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Receiver Account -->
+                        <div class="form-group">
+                            <label for="internal_receiver">Recipient's Account Number *</label>
+                            <input type="text" id="internal_receiver" class="form-input-control" placeholder="PK70NBMS0000..." required>
+                            <p class="text-secondary" style="font-size:0.75rem; margin-top:5px;">Check with recipient for their exact National Bank account number.</p>
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="form-group">
+                            <label for="internal_amount">Amount to Transfer (PKR) *</label>
+                            <input type="number" id="internal_amount" class="form-input-control" placeholder="Enter PKR Amount" min="1" required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label for="internal_desc">Description / Reference Note</label>
+                            <input type="text" id="internal_desc" class="form-input-control" placeholder="e.g. Utility bill payment, school fees, gift">
+                        </div>
+
+                        <!-- Fee Notice -->
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label style="font-weight: 500;">Transaction Fee: </label>
+                            <span id="internal_fee_label" style="font-weight:700; color:var(--accent-color);">PKR 0.00 (Free)</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Execute Transfer <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tab Pane 2: Interbank Transfer -->
+                <div class="tab-pane" id="interbankPane">
+                    <form id="interbankTransferForm" style="max-width: 600px;">
+                        <!-- Sender Account -->
+                        <div class="form-group">
+                            <label for="interbank_sender">Select Source Account *</label>
+                            <select id="interbank_sender" class="form-input-control" required>
+                                <option value="">Select Account</option>
+                            </select>
+                        </div>
+
+                        <!-- Bank Name -->
+                        <div class="form-group">
+                            <label for="interbank_bank">Recipient's Bank *</label>
+                            <select id="interbank_bank" class="form-input-control" required>
+                                <option value="">Select Target Bank</option>
+                                <option value="Habib Bank Limited">Habib Bank Limited (HBL)</option>
+                                <option value="Bank Alfalah">Bank Alfalah (BAF)</option>
+                                <option value="Meezan Bank">Meezan Bank (MBL)</option>
+                                <option value="Allied Bank">Allied Bank (ABL)</option>
+                                <option value="Standard Chartered">Standard Chartered (SCB)</option>
+                            </select>
+                        </div>
+
+                        <!-- Bank Code -->
+                        <div class="form-group">
+                            <label for="interbank_bank_code">Interbank Clearing Code *</label>
+                            <input type="text" id="interbank_bank_code" class="form-input-control" placeholder="e.g. HBLA020" required>
+                        </div>
+
+                        <!-- Receiver Account -->
+                        <div class="form-group">
+                            <label for="interbank_receiver">Recipient's Account / IBAN Number *</label>
+                            <input type="text" id="interbank_receiver" class="form-input-control" placeholder="Enter Account / IBAN Number" required>
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="form-group">
+                            <label for="interbank_amount">Amount to Transfer (PKR) *</label>
+                            <input type="number" id="interbank_amount" class="form-input-control" placeholder="Enter PKR Amount" min="1" required>
+                        </div>
+
+                        <!-- Fee Notice -->
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label style="font-weight: 500;">Transaction Fee: </label>
+                            <span id="interbank_fee_label" style="font-weight:700; color:var(--danger-color);">PKR 50.00 (Standard interbank fee)</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Execute Interbank Transfer <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SUCCESS MODAL RECEIPT -->
+    <div class="modal-overlay" id="transferSuccessModal">
+        <div class="modal-container">
+            <div class="modal-header" style="background-color: var(--accent-color);">
+                <h3>Transfer Successful</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body text-center" style="padding: 30px;">
+                <div style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 id="success_title" style="margin-bottom: 25px;">Funds Transferred Successfully!</h3>
+                
+                <!-- Receipt details list -->
+                <div style="background-color: var(--light-bg); border-radius: var(--border-radius-sm); padding:20px; text-align:left; font-size:0.9rem; display:flex; flex-direction:column; gap:10px; margin-bottom: 20px;">
+                    <div class="flex justify-between">
+                        <span class="text-secondary">Source Account:</span>
+                        <strong id="success_sender">PKR 000...</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-secondary">Recipient Account:</span>
+                        <strong id="success_receiver">PKR 000...</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-secondary">Transfer Amount:</span>
+                        <strong style="color: var(--accent-color);" id="success_amount">PKR 0.00</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-secondary">Processing Fee:</span>
+                        <strong id="success_fee">PKR 0.00</strong>
+                    </div>
+                    <hr style="border:none; border-top:1px solid rgba(0,0,0,0.08); margin:5px 0;">
+                    <div class="flex justify-between">
+                        <span class="text-secondary">Transaction Reference:</span>
+                        <code id="success_ref">TXN123456</code>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-secondary">Date & Time:</span>
+                        <span id="success_date">2026-06-07</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-modal-close" style="width: 100%;">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ERROR MODAL -->
+    <div class="modal-overlay" id="transferErrorModal">
+        <div class="modal-container" style="max-width: 420px;">
+            <div class="modal-header" style="background-color: var(--danger-color);">
+                <h3>Transfer Failed</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body text-center" style="padding:30px;">
+                <div style="font-size: 3rem; color: var(--danger-color); margin-bottom: 15px;">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <h3 style="margin-bottom: 10px;">Transaction Declined</h3>
+                <p class="text-secondary" id="error_message_text" style="margin-bottom: 25px;">Insufficient funds or inactive recipient account number.</p>
+                <button class="btn btn-secondary btn-modal-close" style="width: 100%;">Close & Edit Form</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/transfers.js"></script>
+    <script>
+        const storedPic = localStorage.getItem(`nbms_avatar_${AuthService.getCurrentUser()?.id}`);
+        if (storedPic) {
+            document.getElementById('headerProfileAvatar').src = storedPic;
+        }
+    </script>
+</body>
+</html>

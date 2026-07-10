@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>My Loans - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-university"></i>
+                <span>NATIONAL<span>BANK</span></span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="accounts.html"><i class="fas fa-wallet"></i> Accounts</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transactions.html"><i class="fas fa-history"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="transfers.html"><i class="fas fa-exchange-alt"></i> Transfers</a>
+                </li>
+                <li class="sidebar-menu-item active">
+                    <a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="beneficiaries.html"><i class="fas fa-address-book"></i> Beneficiaries</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="profile.html"><i class="fas fa-user-cog"></i> Profile</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <li class="sidebar-menu-item" style="list-style: none;">
+                    <a href="#" id="logoutBtn" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dashboard-main">
+            
+            <!-- Fixed Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                    <h1 class="page-title">Manage Loans</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <div class="user-profile-widget" onclick="window.location.href='profile.html'">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=80&h=80" class="user-profile-avatar" id="headerProfileAvatar" alt="User avatar">
+                        <div class="user-profile-info">
+                            <span class="user-profile-name">Muhammad Ali</span>
+                            <span class="user-profile-role">Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid Layout -->
+            <div class="dashboard-grid-layout" style="margin-top: 30px;">
+                
+                <!-- Column 1: Loans metrics and active list -->
+                <div class="loans-column">
+                    <!-- Metrics Cards -->
+                    <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px;">
+                        <div class="dashboard-card" style="margin-bottom:0; padding:20px;">
+                            <p class="text-secondary" style="font-size:0.8rem; font-weight:500;">Active Loans</p>
+                            <h2 id="summary_loan_count" style="font-size:1.8rem; font-weight:700;">0</h2>
+                        </div>
+                        <div class="dashboard-card" style="margin-bottom:0; padding:20px;">
+                            <p class="text-secondary" style="font-size:0.8rem; font-weight:500;">Approved Principal</p>
+                            <h2 id="summary_principal" style="font-size:1.4rem; font-weight:700; margin-top:5px;">PKR 0</h2>
+                        </div>
+                        <div class="dashboard-card" style="margin-bottom:0; padding:20px;">
+                            <p class="text-secondary" style="font-size:0.8rem; font-weight:500;">Remaining Balance</p>
+                            <h2 id="summary_remaining" style="font-size:1.4rem; font-weight:700; margin-top:5px;">PKR 0</h2>
+                        </div>
+                    </div>
+
+                    <!-- Loans container -->
+                    <div class="loans-list-wrapper" id="loansListContainer">
+                        <!-- Populated dynamically via loans.js -->
+                    </div>
+                </div>
+
+                <!-- Column 2: Calculator & Application widgets -->
+                <div class="calculator-column">
+                    
+                    <!-- Repayment Calculator Widget -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-calculator" style="color:var(--secondary-color); margin-right:8px;"></i> Repayment Calculator</h3>
+                        </div>
+                        <form id="calculatorForm" onsubmit="event.preventDefault();">
+                            <div class="form-group">
+                                <label for="calc_amount">Loan Principal (PKR)</label>
+                                <input type="number" id="calc_amount" class="form-input-control" value="500000" min="10000" step="5000">
+                            </div>
+                            <div class="grid" style="grid-template-columns: 1fr 1fr; gap:15px;">
+                                <div class="form-group">
+                                    <label for="calc_term">Term (Months)</label>
+                                    <select id="calc_term" class="form-input-control">
+                                        <option value="12">12 Months</option>
+                                        <option value="24" selected>24 Months</option>
+                                        <option value="36">36 Months</option>
+                                        <option value="48">48 Months</option>
+                                        <option value="60">60 Months</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="calc_rate">Interest Rate (%)</label>
+                                    <input type="number" id="calc_rate" class="form-input-control" value="9.5" min="1" max="30" step="0.1">
+                                </div>
+                            </div>
+
+                            <!-- Calculations output -->
+                            <div style="background-color: var(--light-bg); padding:15px; border-radius: var(--border-radius-sm); margin:20px 0 0; display:flex; flex-direction:column; gap:8px;">
+                                <div class="flex justify-between" style="font-size: 0.9rem;">
+                                    <span class="text-secondary">Estimated Installment:</span>
+                                    <strong id="calc_monthly_payment" style="color:var(--secondary-color);">PKR 0</strong>
+                                </div>
+                                <div class="flex justify-between" style="font-size: 0.9rem;">
+                                    <span class="text-secondary">Total Repayment Amount:</span>
+                                    <strong id="calc_total_payment">PKR 0</strong>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Apply for Loan Widget -->
+                    <div class="dashboard-card">
+                        <div class="card-header-inner">
+                            <h3 class="card-title-inner"><i class="fas fa-file-invoice-dollar" style="color:var(--accent-color); margin-right:8px;"></i> Apply for a New Loan</h3>
+                        </div>
+                        <form id="loanApplicationForm">
+                            <div class="form-group">
+                                <label for="loan_type">Select Loan Type *</label>
+                                <select id="loan_type" class="form-input-control" required>
+                                    <option value="">Choose Category</option>
+                                    <option value="Personal Loan">Personal Loan (12.0% Interest)</option>
+                                    <option value="Home Loan">Home Loan (8.5% Interest)</option>
+                                    <option value="Car Loan">Car Loan (9.5% Interest)</option>
+                                    <option value="Education Loan">Education Loan (7.0% Interest)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="loan_amount">Required Amount (PKR) *</label>
+                                <input type="number" id="loan_amount" class="form-input-control" placeholder="Enter Principal Amount" required>
+                            </div>
+
+                            <div class="grid" style="grid-template-columns: 1fr 1fr; gap:15px;">
+                                <div class="form-group">
+                                    <label for="loan_term">Term *</label>
+                                    <select id="loan_term" class="form-input-control" required>
+                                        <option value="12">12 Months</option>
+                                        <option value="24">24 Months</option>
+                                        <option value="36">36 Months</option>
+                                        <option value="48">48 Months</option>
+                                        <option value="60">60 Months</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loan_rate">Applied Rate (%) *</label>
+                                    <input type="number" id="loan_rate" class="form-input-control" placeholder="e.g. 9.5" step="0.1" required>
+                                </div>
+                            </div>
+
+                            <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom: 20px;">
+                                * All loan requests are subject to verification and approval. Check loan decisions in your active loans listing.
+                            </p>
+
+                            <button type="submit" class="btn btn-accent" style="width: 100%;">
+                                Submit Loan Application <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/loans.js"></script>
+    <!-- Auto-fill Interest rates on loan select handler -->
+    <script>
+        const loanSelect = document.getElementById('loan_type');
+        const rateInput = document.getElementById('loan_rate');
+        if (loanSelect && rateInput) {
+            loanSelect.addEventListener('change', function() {
+                const type = this.value;
+                if (type === 'Personal Loan') rateInput.value = 12.0;
+                else if (type === 'Home Loan') rateInput.value = 8.5;
+                else if (type === 'Car Loan') rateInput.value = 9.5;
+                else if (type === 'Education Loan') rateInput.value = 7.0;
+                else rateInput.value = '';
+            });
+        }
+        
+        const storedPic = localStorage.getItem(`nbms_avatar_${AuthService.getCurrentUser()?.id}`);
+        if (storedPic) {
+            document.getElementById('headerProfileAvatar').src = storedPic;
+        }
+    </script>
+</body>
+</html>

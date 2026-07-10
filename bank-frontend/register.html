@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Register - National Bank Management System</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+
+        <div class="auth-container register-wide">
+            <div class="auth-header">
+                <a href="index.html" class="auth-logo">
+                    <i class="fas fa-university"></i>
+                    <span>NATIONAL<span>BANK</span></span>
+                </a>
+                <h2>Customer Account Registration</h2>
+                <p>Register online to open an account and access electronic banking instantly</p>
+            </div>
+
+            <form class="auth-form" id="registerForm">
+                <div class="register-grid">
+                    
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="full_name">Full Name *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="full_name" class="form-input-control" placeholder="Enter Full Name" required>
+                        </div>
+                    </div>
+
+                    <!-- Father Name -->
+                    <div class="form-group">
+                        <label for="father_name">Father's Name *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user-friends input-icon"></i>
+                            <input type="text" id="father_name" class="form-input-control" placeholder="Enter Father's Name" required>
+                        </div>
+                    </div>
+
+                    <!-- CNIC -->
+                    <div class="form-group">
+                        <label for="cnic">CNIC Number * (13-Digits)</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-id-card input-icon"></i>
+                            <input type="text" id="cnic" class="form-input-control" placeholder="37405-1234567-1" required>
+                        </div>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="form-group">
+                        <label for="date_of_birth">Date of Birth *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-calendar-alt input-icon"></i>
+                            <input type="date" id="date_of_birth" class="form-input-control" required>
+                        </div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-venus-mars input-icon"></i>
+                            <select id="gender" class="form-input-control" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" class="form-input-control" placeholder="name@domain.com" required>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="text" id="phone" class="form-input-control" placeholder="03001234567" required>
+                        </div>
+                    </div>
+
+                    <!-- City -->
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-city input-icon"></i>
+                            <input type="text" id="city" class="form-input-control" placeholder="e.g. Islamabad" required>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group register-full-width">
+                        <label for="address">Residential Address *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-home input-icon"></i>
+                            <textarea id="address" class="form-input-control" rows="2" placeholder="House #, Street #, Sector/Area Name" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="form-group register-full-width">
+                        <label for="username">Choose Username *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user-circle input-icon"></i>
+                            <input type="text" id="username" class="form-input-control" placeholder="Username for logging in" required>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" class="form-input-control" placeholder="Minimum 6 characters" required>
+                            <i class="fas fa-eye password-toggle" data-target="password"></i>
+                        </div>
+                        <!-- Password Strength Meter container -->
+                        <div class="password-strength">
+                            <div class="password-strength-bar">
+                                <div class="password-strength-fill"></div>
+                            </div>
+                            <span class="password-strength-text">Strength: Weak</span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password *</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="confirm_password" class="form-input-control" placeholder="Repeat Password" required>
+                            <i class="fas fa-eye password-toggle" data-target="confirm_password"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary auth-submit-btn" style="margin-top: 20px;">
+                    Register & Create Account <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Login instead</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core APIs and Auth JS logic files -->
+    <script src="js/api.js?v=20260710-register-fix"></script>
+    <script src="js/auth.js?v=20260710-register-fix"></script>
+</body>
+</html>
